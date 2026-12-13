@@ -1,75 +1,189 @@
-<main>
-  <a routerLink="/">← Digital twins</a>
-  <h1>Manage descriptors</h1>
+<main class="studio" [inert]="preview()">
   <fieldset [disabled]="busy()">
-    <nav aria-label="Descriptor type">
-      <button [attr.aria-pressed]="section() === 'factories'" (click)="switchTo('factories')">
-        Factories
-      </button>
-      <button [attr.aria-pressed]="section() === 'models'" (click)="switchTo('models')">
-        Models
-      </button>
-      <button class="primary" (click)="create()">New</button>
-    </nav>
-    <div class="workspace">
-      <aside aria-label="Descriptors">
+    <header class="row">
+      <a routerLink="/">← Twinspace</a>
+      @for (s of ['factories', 'models']; track s) {
+        <button [attr.aria-pressed]="section() === s" (click)="switchTo($any(s))">
+          {{ s === 'models' ? 'Models' : 'Factories' }}
+        </button>
+      }
+      <button (click)="create()">+ New</button>
+      @if (selected() !== null) {
+        @if (!selected() && section() === 'models') {
+          <input
+            aria-label="Model name"
+            placeholder="equipment/motor"
+            [value]="name()"
+            (input)="name.set($any($event.target).value)"
+          />
+        } @else {
+          <strong>{{ selected() || 'New factory' }}</strong>
+        }
+        <button (click)="d.undo()" [disabled]="!d.history().length">Undo</button>
+        <button (click)="d.undo(false)" [disabled]="!d.future().length">Redo</button>
+        <button (click)="only.set(!only())">{{ only() ? '3D editor' : 'JSON only' }}</button>
+        @if (!only()) {
+          <button [attr.aria-pressed]="left()" (click)="toggleLeft()">Library</button>
+          <button [attr.aria-pressed]="right()" (click)="toggleRight()">Inspector</button>
+          <button (click)="left.set(!left() && !right()); right.set(left() && !compact())">
+            {{ left() || right() ? 'Maximize' : 'Restore' }}
+          </button>
+        }
+        @if (d.factory) {
+          <button [disabled]="d.locked()" (click)="preview.set(true)">Preview</button>
+          @if (selected()) {
+            <a [routerLink]="['/', selected()]">Open factory ↗</a>
+          }
+        }
+        <button class="primary" (click)="save()" [disabled]="d.pending()">Save</button>
+        <button (click)="cancel()">Close</button>
+        @if (selected()) {
+          <button class="danger" (click)="remove()">Delete</button>
+        }
+      }
+    </header>
+    @if (busy() || (message() && !dirty()) || d.pending()) {
+      <div role="status">{{ busy() || d.pending() ? 'Working…' : message() }}</div>
+    }
+    @if (error() || d.error() || d.invalid()) {
+      <div role="alert">
+        {{ error() || d.error() || 'Fix the JSON to resume visual editing.' }}
+        <button (click)="error.set(''); d.error.set('')">Dismiss</button>
+      </div>
+    }
+    @if (selected() === null) {
+      <section class="catalog">
+        <h1>Manage {{ section() }}</h1>
+        <p>Choose a descriptor or create a new one.</p>
         @for (item of names(); track item) {
-          <button [attr.aria-pressed]="selected() === item" (click)="open(item)">{{ item }}</button>
+          <button (click)="open(item)">{{ item }}</button>
         } @empty {
           @if (!busy() && !error()) {
             <p>No {{ section() }} yet.</p>
           }
         }
-      </aside>
-      <section>
-        @if (busy()) {
-          <p role="status">Working…</p>
-        }
-        @if (message()) {
-          <p role="status">{{ message() }}</p>
-        }
-        @if (error()) {
-          <p role="alert">{{ error() }}</p>
-        }
-        @if (selected() !== null) {
-          @if (selected()) {
-            <h2>{{ selected() }}</h2>
-            @if (section() === 'factories') {
-              <a [routerLink]="['/', selected()]">Open factory →</a>
-            }
-          } @else if (section() === 'models') {
-            <label
-              >Model name
-              <input
-                #modelName
-                placeholder="equipment/motor"
-                [value]="name()"
-                (input)="name.set(modelName.value)"
-            /></label>
-          } @else {
-            <p>Set a unique <code>id</code> in the JSON before saving.</p>
-          }
-          <label for="json">Descriptor JSON</label>
-          <textarea
-            id="json"
-            #json
-            spellcheck="false"
-            autocapitalize="off"
-            [value]="text()"
-            (input)="text.set(json.value)"
-          ></textarea>
-          <footer>
-            <button class="primary" (click)="save()">Save</button>
-            <button (click)="format()">Format JSON</button>
-            <button (click)="cancel()">Cancel</button>
-            @if (selected()) {
-              <button class="delete" (click)="remove()">Delete</button>
-            }
-          </footer>
-        } @else if (!busy()) {
-          <p>Select a descriptor or create a new one.</p>
-        }
       </section>
-    </div>
+    } @else {
+      <div class="desk" [class.only]="only()">
+        @if (!only()) {
+          @if (left()) {
+            <aside class="library">
+              <fieldset [disabled]="d.locked()">
+                @if (d.factory) {
+                  <div class="row">
+                    <button [attr.aria-pressed]="!machine()" (click)="machine.set(false)">
+                      Object</button
+                    ><button [attr.aria-pressed]="machine()" (click)="machine.set(true)">
+                      Machine</button
+                    ><button (click)="addFloor()">+ Floor</button>
+                  </div>
+                } @else {
+                  <div class="row">
+                    <select #kind aria-label="Shape">
+                      @for (k of kinds; track k) {
+                        <option>{{ k }}</option>
+                      }</select
+                    ><button (click)="addPart(kind.value)">+ Part</button>
+                  </div>
+                }
+                <h3>Model library</h3>
+                <input
+                  type="search"
+                  aria-label="Search models"
+                  placeholder="Search models"
+                  [value]="search()"
+                  (input)="search.set($any($event.target).value)"
+                />
+                <div class="assets">
+                  @for (n of filtered(); track n) {
+                    <button draggable="true" (dragstart)="drag($event, n)" (click)="insert(n)">
+                      {{ n }}
+                    </button>
+                  } @empty {
+                    <p>No matching models</p>
+                  }
+                </div>
+                <h3>Scene</h3>
+                @for (row of tree(); track $index) {
+                  <button
+                    class="tree"
+                    [style.padding-left.px]="8 + row.depth * 13"
+                    [attr.aria-pressed]="same(row.path)"
+                    (click)="d.select(row.path)"
+                  >
+                    {{ row.group ? '▾ ' : '' }}{{ row.label }}
+                  </button>
+                }
+              </fieldset>
+            </aside>
+          }
+          <section class="stage">
+            <scene-viewport (placed)="insert($event.name, $event.position)" />
+            <animation-bar />
+          </section>
+        }
+        @if (right() || only()) {
+          <aside class="inspector">
+            @if (!only() && d.node(); as node) {
+              <fieldset class="properties" [disabled]="d.locked()">
+                <h3>
+                  {{ node.model ?? node.name ?? node.type ?? (d.factory ? 'Factory' : 'Model') }}
+                </h3>
+                <div class="row">
+                  @if (d.path().length) {
+                    @if (!node.machines) {
+                      <button (click)="duplicate()">Duplicate</button>
+                      <select
+                        aria-label="Move to"
+                        (change)="
+                          moveTo(+$any($event.target).value); $any($event.target).selectedIndex = 0
+                        "
+                      >
+                        <option disabled selected>Move to…</option>
+                        @for (r of tree(); track $index) {
+                          @if (r.group || (d.factory && r.path.length === 2)) {
+                            <option [value]="$index">{{ r.label }} {{ r.path.join(' ') }}</option>
+                          }
+                        }
+                      </select>
+                    }
+                    <button class="danger" (click)="removeNode()">Remove</button>
+                  }
+                  @if (node.model) {
+                    <button (click)="openReference(node.model)">Edit source ↗</button>
+                  }
+                  @if (d.factory) {
+                    <button (click)="capture(false)">Set factory view</button
+                    ><button (click)="capture(true)">Set floor view</button>
+                  }
+                </div>
+                <track-fields />
+                <property-fields [path]="d.path()" />
+              </fieldset>
+            }
+            <div class="row">
+              <button (click)="json.set(!json())" [disabled]="only()">
+                Live JSON {{ json() ? '▾' : '▸' }}</button
+              ><button (click)="format()">Format JSON</button>
+            </div>
+            @if (json() || only()) {
+              <textarea
+                aria-label="Descriptor JSON"
+                id="json"
+                spellcheck="false"
+                autocapitalize="off"
+                [value]="text()"
+                (input)="d.type($any($event.target).value)"
+              ></textarea>
+            }
+          </aside>
+        }
+      </div>
+    }
   </fieldset>
 </main>
+@if (preview() && facility(); as f) {
+  <div class="studio-preview">
+    <factory-twin [facility]="f" /><button (click)="preview.set(false)">Close preview</button>
+  </div>
+}

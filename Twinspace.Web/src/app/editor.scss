@@ -1,129 +1,256 @@
-main {
-  width: min(1120px, 92%);
-  margin: 36px auto;
-}
-h1 {
-  font-size: clamp(30px, 4vw, 46px);
-  letter-spacing: -0.05em;
-}
-h2 {
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-a {
-  color: #aa3e0c;
-  font-weight: 550;
-}
-a:hover {
-  text-decoration: underline;
-}
-fieldset {
-  padding: 0;
-  border: 0;
-  min-width: 0;
-  margin: 0;
-}
-nav,
-footer {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-button,
-input,
-textarea {
-  background: white;
-  border: 1px solid #dedfda;
-  border-radius: 10px;
-  padding: 11px 15px;
-  font: inherit;
-  color: inherit;
-}
-button {
-  cursor: pointer;
-  font-weight: 550;
-  font-size: 14px;
-}
-button:hover,
-button[aria-pressed='true'] {
-  color: #a03c10;
-  background: #fff1e8;
-}
-button:disabled {
-  cursor: wait;
-}
-.primary {
-  background: #202320;
-  color: white;
-}
-nav .primary,
-.delete {
-  margin-left: auto;
-}
-.delete,
-[role='alert'] {
-  color: #b42b19;
-}
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(210px, 26%) minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 18px;
-}
-aside,
-section {
-  background: white;
-  border: 1px solid #dedfda;
-  border-radius: 18px;
-  padding: 20px;
-}
-aside {
-  padding: 10px;
-  max-height: 72vh;
-  overflow: auto;
-}
-aside button {
-  display: block;
-  text-align: left;
-  width: 100%;
-  overflow-wrap: anywhere;
-  border: 0;
-}
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 550;
-  margin: 16px 0 8px;
-}
-input,
-textarea {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  font: 14px/1.5 monospace;
-  background: #fafaf8;
-}
-textarea {
-  min-height: 46vh;
-  resize: vertical;
-  white-space: pre;
-  margin-bottom: 15px;
-}
-p {
-  color: #565955;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 700px) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
+.studio {
+  height: 100dvh;
+  font-size: 13px;
+  fieldset {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  > fieldset {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 10px 14px;
+    background: white;
+    border-bottom: 1px solid #deded7;
+  }
+  a {
+    font-weight: 650;
+    color: #a93e0a;
+    padding: 6px;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+    min-width: 0;
+    color: inherit;
+    background: white;
+    border: 1px solid #dbddd7;
+    border-radius: 7px;
+    padding: 7px;
+  }
+  button,
+  select {
+    cursor: pointer;
+    font-weight: 550;
+    max-width: 100%;
+  }
+  button:hover,
+  button[aria-pressed='true'] {
+    color: #a03c10;
+    background: #fff0e6;
+    border-color: #ffd0b6;
+  }
+  button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+  .primary {
+    background: #c8490c;
+    color: white;
+    border-color: #c8490c;
+  }
+  .danger,
+  [role='alert'] {
+    color: #ac3111;
+  }
+  [role] {
+    padding: 6px 12px;
+    background: #fff2e2;
+    overflow-wrap: anywhere;
+    max-height: 90px;
+    overflow: auto;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .catalog {
+    padding: 28px;
+    width: min(940px, 100%);
+    margin: auto;
+    overflow: auto;
+    flex: 1;
+  }
+  .catalog button {
+    margin: 4px;
+    padding: 12px;
+  }
+  .desk {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .stage,
+  .inspector {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .stage {
+    flex: 1;
   }
   aside {
-    max-height: 155px;
-  }
-  section {
-    padding: 14px;
-  }
-  button {
     padding: 10px;
+    background: white;
+    overflow: auto;
+    resize: horizontal;
+    min-width: 160px;
+    max-width: 42vw;
+    border: 1px solid #e6e5de;
   }
+  .library {
+    width: 218px;
+  }
+  h3 {
+    margin: 14px 0 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .library input,
+  .assets button,
+  .tree {
+    width: 100%;
+    text-align: left;
+  }
+  .assets {
+    overflow: auto;
+    max-height: 26vh;
+    margin-top: 6px;
+  }
+  .assets button,
+  .tree {
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .assets button {
+    cursor: grab;
+    color: #45524e;
+  }
+  .inspector {
+    width: 315px;
+    gap: 6px;
+    direction: rtl;
+  }
+  .inspector > * {
+    direction: ltr;
+  }
+  .properties {
+    overflow: auto;
+    flex: 1;
+    min-height: 110px;
+  }
+  textarea {
+    width: 100%;
+    height: 34%;
+    min-height: 76px;
+    resize: vertical;
+    font: 12px/1.6 monospace;
+    background: #f8f8f6;
+    tab-size: 2;
+  }
+  .only .inspector {
+    width: 100%;
+    max-width: none;
+  }
+  .only textarea {
+    flex: 1;
+  }
+  property-fields,
+  track-fields {
+    display: block;
+    min-width: 0;
+  }
+  property-fields :is(input:not([type='checkbox']), select) {
+    width: 100%;
+    padding: 5px;
+  }
+  property-fields button {
+    font-size: 12px;
+    padding: 4px;
+    margin: 2px 0;
+  }
+  .field,
+  .list-item,
+  .vector {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0;
+  }
+  .field > span {
+    width: 34%;
+    overflow-wrap: anywhere;
+    color: #59625e;
+  }
+  .field > property-fields,
+  .vector > *,
+  .list-item > property-fields,
+  .list-item > .vector {
+    flex: 1;
+  }
+  .stack {
+    display: block;
+    padding: 5px 0;
+    border-top: 1px solid #eee;
+  }
+  .optional {
+    margin-right: 4px;
+    color: #974322;
+  }
+  small {
+    color: #59625e;
+  }
+  @media (max-width: 850px) {
+    .desk {
+      position: relative;
+    }
+    aside {
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 3;
+      max-width: 80vw;
+      box-shadow: 0 6px 14px #0001;
+    }
+    .inspector {
+      left: auto;
+      right: 0;
+    }
+    .only aside {
+      position: static;
+    }
+    header {
+      max-height: 23vh;
+      overflow: auto;
+    }
+    .row button {
+      padding: 5px;
+      font-size: 12px;
+    }
+  }
+}
+.studio-preview {
+  position: fixed;
+  inset: 0;
+  background: #fafaf8;
+  z-index: 10;
+}
+.studio-preview > button {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  background: #c8490c;
+  color: #fff;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
 }

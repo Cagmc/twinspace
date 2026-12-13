@@ -1,0 +1,157 @@
+@let v = value();
+@switch (kind()) {
+  @case ('object') {
+    @if (key() === 'repeat') {
+      <select
+        aria-label="Pattern"
+        [value]="repeatMode()"
+        (change)="repeat($any($event.target).value)"
+      >
+        @for (mode of repeats; track mode) {
+          <option [selected]="mode === repeatMode()">{{ mode }}</option>
+        }
+      </select>
+    }
+    @if (key() === 'material') {
+      <button (click)="set('white')">Use palette</button>
+    }
+    @for (k of fields(); track k) {
+      @if (v[k] === undefined) {
+        <button class="optional" (click)="d.set(child(k), optional()[k])">+ {{ k }}</button>
+      } @else {
+        <div class="field" [class.stack]="v[k] !== null && typeof v[k] === 'object' && !v[k].param">
+          <span
+            >{{ k }}
+            @if (k in optional()) {
+              <button [attr.aria-label]="'Remove ' + k" (click)="d.set(child(k), undefined)">
+                ×
+              </button>
+            }
+          </span>
+          <property-fields [path]="child(k)" />
+        </div>
+      }
+    }
+  }
+  @case ('parameters') {
+    @for (k of parametersForDisplay(); track k) {
+      <div class="field">
+        <span>{{ k }} <button (click)="d.set(child(k), undefined)">×</button></span
+        ><property-fields [path]="child(k)" />
+      </div>
+    }
+    @if (parent().model) {
+      @for (pair of available(); track pair[0]) {
+        <button (click)="parameter(pair[0], pair[1])">+ {{ pair[0] }}</button>
+      } @empty {
+        <small>No more overrides</small>
+      }
+    } @else {
+      <div class="row">
+        <input #name placeholder="Parameter name" /><button
+          (click)="parameter(name.value.trim()); name.value = ''"
+        >
+          Add
+        </button>
+      </div>
+    }
+  }
+  @case ('list') {
+    @for (i of entries(); track i) {
+      <div class="list-item">
+        <small>{{ key() === 'indices' ? 'Face ' + (i / 3 + 1) : i + 1 }}</small>
+        @if (key() === 'indices') {
+          <div class="vector">
+            @for (j of [0, 1, 2]; track j) {
+              <property-fields [path]="child(i + j)" />
+            }
+          </div>
+        } @else {
+          <property-fields [path]="child(i)" />
+        }
+        <button [attr.aria-label]="'Remove item ' + (i + 1)" (click)="remove(i)">×</button>
+      </div>
+    }
+    <button (click)="add()">
+      + {{ key() === 'indices' ? 'Face' : key() === 'metrics' ? 'Metric' : 'Item' }}
+    </button>
+  }
+  @case ('vector') {
+    <div class="vector">
+      @for (i of entries(); track i) {
+        <property-fields [path]="child(i)" />
+      }
+    </div>
+  }
+  @case ('choice') {
+    <select
+      [attr.aria-label]="key()"
+      [value]="v"
+      (change)="changeOption($any($event.target).value)"
+    >
+      @for (o of choices(); track o) {
+        <option [selected]="o === v">{{ o }}</option>
+      }
+    </select>
+  }
+  @case ('material') {
+    <select
+      aria-label="Material"
+      (change)="
+        set(
+          $any($event.target).value === 'custom'
+            ? { color: v.startsWith('#') ? v : '#ffffff' }
+            : $any($event.target).value
+        )
+      "
+    >
+      @for (o of palette; track o) {
+        <option [selected]="v === o">{{ o }}</option>
+      }
+      @if (v.startsWith('#')) {
+        <option selected>{{ v }}</option>
+      }
+      <option value="custom">Custom material</option>
+    </select>
+  }
+  @case ('boolean') {
+    <input [attr.aria-label]="key()" type="checkbox" [checked]="v" (change)="set(!v)" />
+  }
+  @case ('number') {
+    @if (!v?.param) {
+      <input
+        [attr.aria-label]="path().join(' ')"
+        type="number"
+        step="any"
+        [value]="v"
+        (change)="numberChange($any($event.target), v)"
+      />
+    }
+    @if (bindable()) {
+      <select
+        aria-label="Parameter binding"
+        (change)="
+          set($any($event.target).value ? { param: $any($event.target).value } : numeric(v))
+        "
+      >
+        <option value="">Number</option>
+        @for (p of parameters(); track p) {
+          <option [selected]="p === v?.param">{{ p }}</option>
+        }
+      </select>
+    }
+  }
+  @default {
+    <input
+      [attr.aria-label]="key()"
+      [disabled]="key() === 'id' && path().length === 1 && !!d.name"
+      [type]="
+        ['color', 'emissive', 'colors'].includes(key()) || path().at(-2) === 'colors'
+          ? 'color'
+          : 'text'
+      "
+      [value]="v"
+      (change)="set($any($event.target).value); $any($event.target).value = v"
+    />
+  }
+}

@@ -21,9 +21,22 @@ This single-user demo allows writes without authentication. Keep it local.
 
 ## Manage descriptors
 
-Open [Manage descriptors](http://localhost:4200/manage/descriptors) and choose **Factories** or **Models**. Select a descriptor or choose **New**. Set a new factory's `id` in the JSON or enter a model name such as `equipment/mixer` without the extension. Existing names are fixed. **Format JSON** reformats the draft. **Save** writes to disk. **Open factory** loads a saved factory in the viewer.
+Open [Manage descriptors](http://localhost:4200/manage/descriptors) and choose **Factories** or **Models**. Open an existing descriptor or choose **New**. The viewport, inspector and live JSON share one draft. **JSON only** expands the text editor. If the JSON is invalid, the viewport keeps the last valid scene until you fix the error. **Undo** and **Redo** work across both editors.
 
-Saves check JSON structure and identifiers. You can save incomplete references and delete models that are still in use. Affected factories may fail to load until you fix their references. Run full validation after editing.
+### Build a model
+
+1. Enter a name such as `equipment/motor` without the extension. Select the starter box in the scene tree to edit its dimensions and material. Use **+ Part** to add shapes, groups, lights and effects. Drag a saved model from the library to reuse it.
+2. Select a part in the viewport or tree. Drag the move, rotate or scale handles, or use the inspector for precise values. **Focus** frames the selection. **Snap** uses 0.1 units for translation and scale and 15 degrees for rotation.
+3. For an extrusion, choose **Outline**, **Redraw**, click points on the local XY plane, then **Finish** to close the outline. For a mesh, use **Vertices** to move points and **+ Face** to enter three zero-based vertex indices.
+4. Select the model root to add named parameters. Bind numeric fields using the dropdown below each supported value. Select a reference to override its defaults. Use **+ repeat** to arrange linked copies.
+5. Choose a part or the model root and use **+ Track**. Select a timeline row to edit it. Drag keyframe diamonds to retime them or use **Path** to edit motion points in 3D. Scrub or play the animation, then select **Edit pose** to return to the authored transforms.
+6. **Save** writes the model to disk. Existing names are fixed.
+
+### Lay out a factory
+
+Set the factory `id` and title in the inspector. Select a floor in the tree or create one with **+ Floor**. Choose **Object** for scenery or **Machine** for selectable equipment with metrics. Drag a model onto the floor or click its library entry to place it at the origin. Use **Top** for an orthographic layout view. Capture a factory or floor camera, then choose **Preview** to try the unsaved draft. **Open factory** loads the saved version.
+
+The editor validates the draft and its references before saving. The API checks structure and identifiers independently. Deleting a model or changing its parameters can break other descriptors that reference it. Run full catalog validation after editing shared models.
 
 | Path | Operations |
 | --- | --- |

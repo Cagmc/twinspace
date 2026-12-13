@@ -25,12 +25,26 @@ export function offsets(r?: Repeat): T.Vector3Tuple[] {
     ];
   });
 }
-function build(scene: T.Scene, factory: Descriptor, library: Library) {
+export function build(
+  scene: T.Scene,
+  factory: Descriptor,
+  library: Library,
+  options: { editing?: boolean; rest?: boolean; modelRoot?: boolean } = {},
+) {
+  const { editing, rest, modelRoot } = options;
+  const handles = new Map<string, T.Object3D>();
   const targets = new Map<string, T.Group>(),
     materials = new Set<T.MeshStandardMaterial>(),
     updates: Update[] = [];
   const shared = new Map<string, T.MeshStandardMaterial>();
-  function add(parent: T.Group, node: SceneNode, phase = 0, shadow = true, cache = shared) {
+  function add(
+    parent: T.Group,
+    node: SceneNode,
+    phase = 0,
+    shadow = true,
+    cache = shared,
+    path?: (string | number)[],
+  ) {
     offsets(node.repeat).forEach((delta, i) => {
       const time = phase + i * (node.repeat?.phase ?? 0);
       const model = node.model ? instantiate(library.get(node.model)!, node.parameters) : undefined;
@@ -47,7 +61,16 @@ function build(scene: T.Scene, factory: Descriptor, library: Library) {
       if (model || node.type === 'group') {
         const group = new T.Group();
         const children = model?.children ?? (node.type === 'group' ? node.children : []);
-        for (const child of children) add(group, child, time, cast, local);
+        children.forEach((child, index) =>
+          add(
+            group,
+            child,
+            time,
+            cast,
+            local,
+            path && (!model || !path.length) ? [...path, 'children', index] : undefined,
+          ),
+        );
         o = group;
       } else if (node.type === 'flow') o = flow(node, updates, time);
       else if (node.type === 'particles') o = particles(node, updates, time);
@@ -72,27 +95,41 @@ function build(scene: T.Scene, factory: Descriptor, library: Library) {
       if (node.rotation)
         o.rotation.set(...(node.rotation.map(T.MathUtils.degToRad) as T.Vector3Tuple));
       if (node.scale) o.scale.fromArray(node.scale);
-      if (animations.length) {
-        if (o instanceof T.Group) batch(o);
+      if (animations.length && !rest) {
+        if (!editing && o instanceof T.Group) batch(o);
         for (const a of animations) updates.push(animate(o, a, time));
         o.userData['animated'] = true;
+      }
+      if (editing && path) {
+        o.userData['path'] = path;
+        o.userData['offset'] = delta;
+        if (!handles.has(JSON.stringify(path))) handles.set(JSON.stringify(path), o);
       }
       parent.add(o);
     });
   }
-  const levels = factory.floors.map((f) => {
+  const levels = factory.floors.map((f, index) => {
     const level = new T.Group();
     level.position.y = f.elevation;
     scene.add(level);
-    for (const object of f.objects) add(level, object);
-    batch(level);
-    for (const machine of f.machines) {
+    f.objects.forEach((object, i) =>
+      add(
+        level,
+        object,
+        0,
+        true,
+        shared,
+        editing ? (modelRoot ? [] : ['floors', index, 'objects', i]) : undefined,
+      ),
+    );
+    if (!editing) batch(level);
+    for (const [i, machine] of f.machines.entries()) {
       const group = new T.Group();
       group.userData['id'] = machine.id;
       level.add(group);
       targets.set(machine.id, group);
-      add(group, machine);
-      batch(group);
+      add(group, machine, 0, true, shared, editing ? ['floors', index, 'machines', i] : undefined);
+      if (!editing) batch(group);
     }
     return level;
   });
@@ -100,7 +137,7 @@ function build(scene: T.Scene, factory: Descriptor, library: Library) {
     for (const update of updates) update(ms / 1000);
   }
   tick(0);
-  return { levels, targets, materials, animate: tick };
+  return { handles, levels, targets, materials, animate: tick };
 }
 
 export function createFacility(factory: Descriptor, library: Library): Facility {
@@ -110,7 +147,10 @@ export function createFacility(factory: Descriptor, library: Library): Facility 
   return {
     title: factory.title,
     machines,
-    floors: ['All floors', ...(factory.floors.length > 1 ? factory.floors.map((f) => f.name) : [])],
+    floors: [
+      'All floors',
+      ...(factory.floors.length > 1 ? factory.floors.map((f, index) => f.name) : []),
+    ],
     camera: (view) => factory.floors.find((f) => f.name === view)?.camera ?? factory.camera,
     build: (scene) => build(scene, factory, library),
   };
