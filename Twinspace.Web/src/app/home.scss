@@ -57,7 +57,7 @@ section {
   gap: 26px;
   margin: 36px 0 60px;
 }
-a {
+section a {
   display: grid;
   grid-template-columns: 55% 45%;
   background: white;
@@ -69,7 +69,7 @@ a {
     0 2px 4px #181d1905;
   transition: 0.25s;
 }
-a:hover {
+section a:hover {
   box-shadow: 0 12px 32px #2222;
   transform: translateY(-2px);
 }
@@ -88,7 +88,7 @@ a:hover {
   filter: drop-shadow(0 13px 10px #38260c21);
   transition: transform 0.4s;
 }
-a:hover img {
+section a:hover img {
   transform: scale(1.035);
 }
 article {
@@ -165,7 +165,7 @@ dialog::backdrop {
   .wrap {
     max-width: 560px;
   }
-  a {
+  section a {
     grid-template-columns: 100%;
   }
   .preview {
@@ -198,4 +198,13 @@ dialog::backdrop {
 small.green,
 small.green ui-icon {
   color: #217647;
+}
+
+.manage {
+  display: inline-block;
+  margin: 14px 0;
+  color: #aa3e0c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
 }

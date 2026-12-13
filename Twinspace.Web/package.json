@@ -6,11 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "vitest run scripts && ng test",
-    "prestart": "node scripts/catalog.mjs",
-    "prebuild": "node scripts/catalog.mjs",
-    "prewatch": "node scripts/catalog.mjs",
-    "pretest": "node scripts/catalog.mjs"
+    "test": "npm run validate && vitest run scripts && ng test",
+    "validate": "node scripts/catalog.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.2",

@@ -43,7 +43,6 @@ export interface Descriptor {
   }[];
 }
 export interface Card extends Pick<Descriptor, 'id' | 'title' | 'description' | 'category'> {
-  file: string;
   image: string;
   icon: NonNullable<Descriptor['icon']>;
   count: number;

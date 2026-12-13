@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from './icon';
-import { catalog } from './catalog.generated';
+import { getJson } from './api';
+import type { Card } from './descriptor';
 @Component({
   imports: [RouterLink, Icon],
   styleUrl: './home.scss',
@@ -14,11 +15,20 @@ import { catalog } from './catalog.generated';
     <main class="wrap">
       <h1>Digital twins</h1>
       <p>Choose a facility to explore in 3D.</p>
+      <a class="manage" routerLink="/manage/descriptors">Manage descriptors</a>
+      @if (error()) {
+        <p role="alert">Unable to load factories.</p>
+        <button (click)="load()">Try again</button>
+      } @else if (cards() === null) {
+        <p role="status">Loading factories…</p>
+      } @else if (!cards()?.length) {
+        <p>No factories yet.</p>
+      }
       <section>
-        @for (card of cards; track card.id) {
+        @for (card of cards(); track card.id) {
           <a [routerLink]="['/', card.id]">
             <div class="preview">
-              <img [src]="card.image" [alt]="card.title" />
+              <img #preview [src]="card.image" (error)="fallback(preview)" [alt]="card.title" />
             </div>
             <article>
               <small [class.green]="card.icon === 'leaf'"
@@ -53,5 +63,23 @@ import { catalog } from './catalog.generated';
     </dialog>`,
 })
 export class Home {
-  cards = catalog;
+  cards = signal<Card[] | null>(null);
+  error = signal(false);
+
+  constructor() {
+    this.load();
+  }
+
+  async load() {
+    this.error.set(false);
+    try {
+      this.cards.set(await getJson<Card[]>('/api/factories'));
+    } catch {
+      this.error.set(true);
+    }
+  }
+
+  fallback(image: HTMLImageElement) {
+    if (image.getAttribute('src') !== 'mark.svg') image.src = 'mark.svg';
+  }
 }

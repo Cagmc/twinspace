@@ -1,0 +1,75 @@
+<main>
+  <a routerLink="/">← Digital twins</a>
+  <h1>Manage descriptors</h1>
+  <fieldset [disabled]="busy()">
+    <nav aria-label="Descriptor type">
+      <button [attr.aria-pressed]="section() === 'factories'" (click)="switchTo('factories')">
+        Factories
+      </button>
+      <button [attr.aria-pressed]="section() === 'models'" (click)="switchTo('models')">
+        Models
+      </button>
+      <button class="primary" (click)="create()">New</button>
+    </nav>
+    <div class="workspace">
+      <aside aria-label="Descriptors">
+        @for (item of names(); track item) {
+          <button [attr.aria-pressed]="selected() === item" (click)="open(item)">{{ item }}</button>
+        } @empty {
+          @if (!busy() && !error()) {
+            <p>No {{ section() }} yet.</p>
+          }
+        }
+      </aside>
+      <section>
+        @if (busy()) {
+          <p role="status">Working…</p>
+        }
+        @if (message()) {
+          <p role="status">{{ message() }}</p>
+        }
+        @if (error()) {
+          <p role="alert">{{ error() }}</p>
+        }
+        @if (selected() !== null) {
+          @if (selected()) {
+            <h2>{{ selected() }}</h2>
+            @if (section() === 'factories') {
+              <a [routerLink]="['/', selected()]">Open factory →</a>
+            }
+          } @else if (section() === 'models') {
+            <label
+              >Model name
+              <input
+                #modelName
+                placeholder="equipment/motor"
+                [value]="name()"
+                (input)="name.set(modelName.value)"
+            /></label>
+          } @else {
+            <p>Set a unique <code>id</code> in the JSON before saving.</p>
+          }
+          <label for="json">Descriptor JSON</label>
+          <textarea
+            id="json"
+            #json
+            spellcheck="false"
+            autocapitalize="off"
+            [value]="text()"
+            (input)="text.set(json.value)"
+          ></textarea>
+          <footer>
+            <button class="primary" (click)="save()">Save</button>
+            <button (click)="format()">Format JSON</button>
+            <button (click)="cancel()">Cancel</button>
+            @if (selected()) {
+              <button class="delete" (click)="remove()">Delete</button>
+            }
+          </footer>
+        } @else if (!busy()) {
+          <p>Select a descriptor or create a new one.</p>
+        }
+      </section>
+    </div>
+  </fieldset>
+</main>

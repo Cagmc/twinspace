@@ -11,12 +11,11 @@ import { Box3, Group, Mesh, MeshStandardMaterial, BufferGeometry, Scene, Vector3
 import { showFloor } from '../src/app/viewer';
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
-const model = async (name: string) => read('public/models/' + name + '.json');
-const descriptor = (id: string): Descriptor => read('public/factories/' + id + '.json');
+const model = async (name: string) => read('../Twinspace.Api/Data/models/' + name + '.json');
+const descriptor = (id: string): Descriptor =>
+  read('../Twinspace.Api/Data/factories/' + id + '.json');
 
-it('discovers a new file, counts instances and rejects conflicting or invalid definitions', ({
-  onTestFinished,
-}) => {
+it('discovers new files and rejects conflicting or invalid definitions', ({ onTestFinished }) => {
   const root = mkdtempSync(join(tmpdir(), 'twinspace-'));
   onTestFinished(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'factories'));
@@ -30,15 +29,15 @@ it('discovers a new file, counts instances and rejects conflicting or invalid de
   floor.objects = [];
   floor.machines = floor.machines.slice(0, 2);
   for (const m of floor.machines) m.model = 'rotor';
-  save('factories/new', factory);
+  save('factories/demo', factory);
   const scan = () => catalog(root);
-  expect(scan).toThrow(/new.json.*rotor.json/);
+  expect(scan).toThrow(/demo.json.*rotor.json/);
   save('models/rotor', { version: 1, children: [{ model: 'rotor' }] });
   expect(scan).toThrow(/Circular/);
   save('models/rotor', { version: 1, children: [{ type: 'box', size: [-1, 2, 3] }] });
   expect(scan).toThrow(/rotor.json.*size/);
   save('models/rotor', { version: 1, children: [{ type: 'sphere', radius: 1 }] });
-  expect(scan()).toMatchObject([{ id: 'demo', count: 2, floors: 1, image: 'mark.svg' }]);
+  expect(scan()).toBe(1);
   save('factories/other', factory);
   expect(scan).toThrow(/Duplicate factory/);
   factory.id = 'another';
@@ -169,9 +168,9 @@ it('uses degree rotations, phase offsets, distance-based paths and keyframes', (
 });
 
 it('builds the documented motor example with an independent rotor speed for each instance', async () => {
-  const factory = read('public/examples/demo.json');
+  const factory = read('../Twinspace.Api/Data/examples/demo.json');
   const library = await loadLibrary(factory, async (name) =>
-    read('public/examples/' + name + '.json'),
+    read('../Twinspace.Api/Data/examples/' + name + '.json'),
   );
   const { targets, animate } = createFacility(factory, library).build(new Scene());
   animate(500);
