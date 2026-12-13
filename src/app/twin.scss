@@ -1,0 +1,151 @@
+:host {
+  display: block;
+  height: 100dvh;
+  background: radial-gradient(ellipse, #fffefa, #deded8);
+  position: relative;
+  overflow: hidden;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+header,
+nav,
+.tools,
+aside,
+footer,
+p {
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 3px 20px #20211712;
+  border: 1px solid #0001;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+}
+header {
+  left: 22px;
+  top: 22px;
+  padding-right: 19px;
+  font-weight: 650;
+  gap: 8px;
+}
+nav {
+  right: 22px;
+  top: 22px;
+}
+button,
+a {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  font-size: 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+button:hover,
+a:hover {
+  background: #eee;
+}
+nav button {
+  font: 600 14px Arial;
+  padding: 0 15px;
+}
+button[aria-pressed='true'] {
+  background: #222421;
+  color: white;
+}
+.tools {
+  bottom: 22px;
+  right: 22px;
+  flex-direction: column;
+}
+aside {
+  right: 88px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 22px;
+  display: block;
+  width: 310px;
+}
+aside button {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+}
+h2 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+small,
+dt,
+footer {
+  color: #656865;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+dd {
+  font-weight: 600;
+  margin: 0;
+}
+footer,
+p {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  padding: 12px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+p {
+  bottom: 45%;
+  white-space: normal;
+}
+@media (max-width: 740px) {
+  header,
+  nav {
+    top: 12px;
+    left: 12px;
+    right: auto;
+  }
+  nav {
+    top: 72px;
+  }
+  nav button {
+    padding: 0 10px;
+  }
+  footer {
+    display: none;
+  }
+  .tools {
+    right: 12px;
+    bottom: 12px;
+  }
+  aside {
+    top: auto;
+    bottom: 8px;
+    left: 8px;
+    transform: none;
+    width: min(310px, 100% - 80px);
+    padding: 15px;
+    max-height: 47%;
+    overflow: auto;
+  }
+  dl div {
+    padding: 7px 0;
+    font-size: 12px;
+  }
+}

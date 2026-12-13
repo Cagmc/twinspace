@@ -1,0 +1,40 @@
+<canvas #canvas [attr.aria-label]="facility.title"></canvas>
+<header>
+  <a routerLink="/" aria-label="Back to digital twins"><ui-icon name="back" /></a
+  >{{ facility.title }}
+</header>
+@if (floors.length > 1) {
+  <nav>
+    @for (f of floors; track f) {
+      <button [attr.aria-pressed]="floor() === f" (click)="floor.set(f); viewer?.frame(f)">
+        {{ f }}
+      </button>
+    }
+  </nav>
+}
+@if (error()) {
+  <p>Unable to start the 3D viewer. Please enable WebGL 2 and reload.</p>
+}
+<footer>Drag to rotate · Scroll to zoom · Right-drag to pan · Click a machine</footer>
+<div class="tools">
+  <button title="Zoom in" (click)="viewer?.zoom(0.8)"><ui-icon name="plus" /></button>
+  <button title="Zoom out" (click)="viewer?.zoom(1.25)"><ui-icon name="minus" /></button>
+  <button title="Reset camera" (click)="viewer?.frame()"><ui-icon name="reset" /></button>
+</div>
+@if (machine(); as m) {
+  <aside>
+    <button title="Close" (click)="viewer?.choose(null)"><ui-icon name="close" /></button>
+    <small>{{ m.floor }}</small>
+    <h2>{{ m.name }}</h2>
+    <span class="status">Running</span>
+    <dl>
+      @for (metric of metrics(); track metric.label) {
+        <div>
+          <dt>{{ metric.label }}</dt>
+          <dd>{{ metric.value }} {{ metric.unit }}</dd>
+        </div>
+      }
+    </dl>
+    <small>Simulated data · Updates every 3s</small>
+  </aside>
+}
