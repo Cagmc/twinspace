@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [1.49, 0.18, 0.38],
+      "position": [-7.12, 0.15555556, 3.67],
+      "repeat": {
+        "count": 18,
+        "step": [0, 0.25555555, -0.35]
+      }
+    },
+    {
+      "type": "box",
+      "material": "yellow",
+      "size": [1.49, 0.035, 0.05],
+      "position": [-7.12, 0.25555556, 3.83],
+      "repeat": {
+        "count": 18,
+        "step": [0, 0.25555555, -0.35]
+      }
+    },
+    {
+      "type": "box",
+      "material": "yellow",
+      "size": [0.06, 1, 0.06],
+      "position": [-7.87, 0.74555556, 3.67],
+      "repeat": {
+        "count": 6,
+        "step": [0, 0.76666666, -1.05]
+      }
+    }
+  ]
+}

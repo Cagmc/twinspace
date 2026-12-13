@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.12, 1, 0.12],
+      "position": [0, 0.51, 0]
+    },
+    {
+      "type": "box",
+      "material": "black",
+      "size": [0.21, 0.15, 0.21],
+      "position": [0, 0.08, 0]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "model": "components/foot",
+      "position": [-1.585, 0, -0.58],
+      "repeat": {
+        "grid": [2, 1, 2],
+        "step": [3.17, 0, 1.16]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [3.55, 0.28, 1.36],
+      "position": [0, 0.94, 0],
+      "radius": 0.09
+    },
+    {
+      "type": "box",
+      "material": "blue",
+      "size": [3.45, 0.05, 1.26],
+      "position": [0, 1.08, 0]
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [3.55, 0.21, 0.08],
+      "position": [0, 1, -0.68],
+      "repeat": {
+        "count": 2,
+        "step": [0, 0, 1.36]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.06, 0.06, 0.025],
+      "position": [-1.595, 1, -0.73],
+      "repeat": {
+        "grid": [10, 1, 2],
+        "step": [0.36, 0, 1.46]
+      }
+    },
+    {
+      "type": "box",
+      "material": "orange",
+      "size": [0.45, 0.36, 0.38],
+      "position": [-1.525, 0.79, 0.68],
+      "radius": 0.06
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [1.86, 0.94, 1.52],
+      "position": [0, 0.55, 0],
+      "radius": 0.07
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.1, 1.52, 0.1],
+      "position": [-0.91, 1.85, -0.71],
+      "repeat": {
+        "grid": [2, 1, 2],
+        "step": [1.82, 0, 1.42]
+      }
+    },
+    {
+      "type": "box",
+      "material": "glass",
+      "size": [1.79, 1.47, 0.05],
+      "position": [0, 1.87, 0.71]
+    },
+    {
+      "type": "box",
+      "material": "orange",
+      "size": [2.04, 0.43, 1.64],
+      "position": [0, 2.58, 0],
+      "radius": 0.07
+    },
+    {
+      "model": "components/control-panel",
+      "position": [0.68, 2.35, 0.87]
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.52, 1, 1],
+      "position": [0, 2, 0]
+    },
+    {
+      "type": "box",
+      "material": "#ce8c4a",
+      "size": [0.73, 0.47, 0.86],
+      "position": [-1.32, 1.35, 0],
+      "radius": 0.025
+    },
+    {
+      "type": "box",
+      "material": "#f1ba75",
+      "size": [0.14, 0.48, 0.87],
+      "position": [-1.32, 1.35, 0]
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [0.22, 0.14, 0.02],
+      "position": [-1.1448, 1.35, 0.43]
+    },
+    {
+      "model": "components/stack-light",
+      "position": [-0.75, 2.78, 0]
+    },
+    {
+      "type": "group",
+      "children": [
+        {
+          "type": "box",
+          "material": "#6399a3",
+          "size": [0.024, 0.01, 1.26],
+          "position": [0, 1.11, 0]
+        }
+      ],
+      "repeat": {
+        "count": 5,
+        "phase": 2.95833333
+      },
+      "animations": [
+        {
+          "type": "path",
+          "points": [
+            [-1.775, 0, 0],
+            [1.775, 0, 0]
+          ],
+          "speed": 0.24,
+          "taper": 0.32,
+          "axis": "x"
+        }
+      ],
+      "castShadow": false
+    }
+  ]
+}

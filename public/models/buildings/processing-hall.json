@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [17, 0.24, 11],
+      "position": [0, -0.32, 0],
+      "radius": 0.08
+    },
+    {
+      "type": "box",
+      "material": "concrete",
+      "size": [17, 0.26, 11],
+      "position": [0, -0.12, 0],
+      "radius": 0.04
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.022, 0.005, 11],
+      "position": [-8, 0.014, 0],
+      "repeat": {
+        "count": 9,
+        "step": [2, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [17, 0.005, 0.022],
+      "position": [0, 0.014, -5],
+      "repeat": {
+        "count": 6,
+        "step": [0, 0, 2]
+      }
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [17, 3.86, 0.18],
+      "position": [0, 1.93, -5.43]
+    },
+    {
+      "type": "box",
+      "material": "#218257",
+      "size": [17, 1, 0.12],
+      "position": [0, 0.52, -5.3]
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [2.17, 1.75, 0.09],
+      "position": [-7.2, 2.44, -5.32],
+      "repeat": {
+        "count": 7,
+        "step": [2.4, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "#9ecbd9",
+      "size": [0.63, 1.59, 0.07],
+      "position": [-7.89, 2.44, -5.25],
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [0.69, 0, 0],
+          [1.38, 0, 0],
+          [2.4, 0, 0],
+          [3.09, 0, 0],
+          [3.78, 0, 0],
+          [4.8, 0, 0],
+          [5.49, 0, 0],
+          [6.18, 0, 0],
+          [7.2, 0, 0],
+          [7.89, 0, 0],
+          [8.58, 0, 0],
+          [9.6, 0, 0],
+          [10.29, 0, 0],
+          [10.98, 0, 0],
+          [12, 0, 0],
+          [12.69, 0, 0],
+          [13.38, 0, 0],
+          [14.4, 0, 0],
+          [15.09, 0, 0],
+          [15.78, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.12, 4, 0.27],
+      "position": [-8.37, 2, -5.15],
+      "repeat": {
+        "count": 7,
+        "step": [2.4, 0, 0]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.14,
+      "height": 16.75,
+      "position": [0, 3.53, -4.87],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "blue",
+      "radius": 0.08,
+      "height": 16.75,
+      "position": [0, 3.77, -4.87],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "#218257",
+      "radius": 0.08,
+      "height": 16.75,
+      "position": [0, 4.01, -4.87],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.11,
+      "height": 3.1,
+      "position": [-0.4, 2, -4.87],
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [3.6, 0, 0],
+          [7, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "material": "blue",
+      "size": [0.19, 0.19, 1.65],
+      "position": [-0.4, 1.09, -4.05],
+      "radius": 0.08,
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [3.6, 0, 0],
+          [7, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [0.88, 2.05, 0.72],
+      "position": [-6.6, 1.04, -4.62],
+      "radius": 0.035,
+      "repeat": {
+        "count": 3,
+        "step": [0.9, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.055, 0.32, 0.035],
+      "position": [-6.34, 1, -4.24],
+      "repeat": {
+        "count": 3,
+        "step": [0.9, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [12.5, 0.04, 0.28],
+      "position": [-1, 0.026, -0.83],
+      "repeat": {
+        "count": 2,
+        "step": [0, 0, 1.63]
+      }
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.063, 0.02, 0.275],
+      "position": [-7.22, 0.05, -0.83],
+      "repeat": {
+        "grid": [105, 1, 2],
+        "step": [0.12, 0, 1.63]
+      }
+    },
+    {
+      "model": "components/railing",
+      "position": [-5, 0, 0],
+      "repeat": {
+        "count": 3,
+        "step": [5, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "../schemas/factory.json",
+  "version": 1,
+  "id": "bakery",
+  "title": "Bakery Digital Twin",
+  "category": "Food production",
+  "icon": "wheat",
+  "description": "Follow the production line from dough mixing and baking to cooling, packaging and storage.",
+  "preview": "previews/bakery.png",
+  "camera": {
+    "target": [0, 3.18, 0],
+    "direction": [0.49, 0.49, 1],
+    "distance": 35,
+    "width": 37
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "elevation": 0,
+      "camera": {
+        "target": [0, 1.5, 0],
+        "direction": [0.49, 0.81, 1],
+        "distance": 30,
+        "width": 37
+      },
+      "objects": [
+        {
+          "model": "buildings/industrial-hall"
+        }
+      ],
+      "machines": [
+        {
+          "id": "mixer",
+          "name": "Dough Mixer 01",
+          "model": "equipment/mixer",
+          "position": [-5, 0, 2.35],
+          "metrics": [
+            {
+              "label": "Mixing speed",
+              "value": 85,
+              "unit": "rpm",
+              "variation": 3
+            },
+            {
+              "label": "Batch weight",
+              "value": 120,
+              "unit": "kg",
+              "variation": 0
+            },
+            {
+              "label": "Dough temperature",
+              "value": 24,
+              "unit": "°C",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "divider",
+          "name": "Dough Divider 01",
+          "model": "equipment/divider",
+          "position": [-3.03, 0, 2.46],
+          "metrics": [
+            {
+              "label": "Piece weight",
+              "value": 450,
+              "unit": "g",
+              "variation": 2
+            },
+            {
+              "label": "Throughput",
+              "value": 850,
+              "unit": "pcs/h",
+              "variation": 10
+            },
+            {
+              "label": "Hopper level",
+              "value": 72,
+              "unit": "%",
+              "variation": 3
+            }
+          ]
+        },
+        {
+          "id": "belt",
+          "name": "Feed Conveyor 01",
+          "model": "equipment/belt",
+          "position": [-0.7, 0, 2.49],
+          "metrics": [
+            {
+              "label": "Belt speed",
+              "value": 12,
+              "unit": "m/min",
+              "variation": 1
+            },
+            {
+              "label": "Motor load",
+              "value": 64,
+              "unit": "%",
+              "variation": 3
+            },
+            {
+              "label": "Throughput",
+              "value": 840,
+              "unit": "pcs/h",
+              "variation": 8
+            }
+          ]
+        },
+        {
+          "id": "oven",
+          "name": "Industrial Oven 01",
+          "model": "equipment/oven",
+          "position": [1.64, 0, 0.53],
+          "metrics": [
+            {
+              "label": "Temperature",
+              "value": 218,
+              "unit": "°C",
+              "variation": 2
+            },
+            {
+              "label": "Target temperature",
+              "value": 220,
+              "unit": "°C",
+              "variation": 0
+            },
+            {
+              "label": "Production",
+              "value": 840,
+              "unit": "loaves/h",
+              "variation": 10
+            },
+            {
+              "label": "Power consumption",
+              "value": 42.6,
+              "unit": "kW",
+              "variation": 0.6
+            },
+            {
+              "label": "Utilization",
+              "value": 94,
+              "unit": "%",
+              "variation": 2
+            }
+          ]
+        },
+        {
+          "id": "cooling",
+          "name": "Cooling Conveyor 01",
+          "model": "equipment/cooling",
+          "position": [4.93, 0, 2.53],
+          "metrics": [
+            {
+              "label": "Belt speed",
+              "value": 9,
+              "unit": "m/min",
+              "variation": 1
+            },
+            {
+              "label": "Exit temperature",
+              "value": 32,
+              "unit": "°C",
+              "variation": 2
+            },
+            {
+              "label": "Fan speed",
+              "value": 970,
+              "unit": "rpm",
+              "variation": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "name": "First floor",
+      "elevation": 4.6,
+      "camera": {
+        "target": [0, 6.1, -1.65],
+        "direction": [0.49, 0.81, 1],
+        "distance": 30,
+        "width": 37
+      },
+      "objects": [
+        {
+          "model": "buildings/mezzanine"
+        }
+      ],
+      "machines": [
+        {
+          "id": "freezer",
+          "name": "Industrial Freezer 01",
+          "model": "equipment/freezer",
+          "position": [-4.25, 0, -2.14],
+          "metrics": [
+            {
+              "label": "Temperature",
+              "value": -22,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Target temperature",
+              "value": -22,
+              "unit": "°C",
+              "variation": 0
+            },
+            {
+              "label": "Power consumption",
+              "value": 16,
+              "unit": "kW",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "name": "Cold Storage 01",
+          "model": "equipment/storage",
+          "position": [-1, 0, -2.14],
+          "metrics": [
+            {
+              "label": "Temperature",
+              "value": 4,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Humidity",
+              "value": 65,
+              "unit": "%",
+              "variation": 2
+            },
+            {
+              "label": "Capacity used",
+              "value": 82,
+              "unit": "%",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "pack",
+          "name": "Packaging Machine 01",
+          "model": "equipment/pack",
+          "position": [2.4, 0, -1.37],
+          "metrics": [
+            {
+              "label": "Throughput",
+              "value": 835,
+              "unit": "packs/h",
+              "variation": 9
+            },
+            {
+              "label": "Film remaining",
+              "value": 68,
+              "unit": "%",
+              "variation": 2
+            },
+            {
+              "label": "Seal temperature",
+              "value": 155,
+              "unit": "°C",
+              "variation": 2
+            }
+          ]
+        },
+        {
+          "id": "racks",
+          "name": "Storage Racks 01",
+          "model": "equipment/racks",
+          "position": [5.97, 0, -2.61],
+          "metrics": [
+            {
+              "label": "Occupied bays",
+              "value": 8,
+              "unit": "of 9",
+              "variation": 0
+            },
+            {
+              "label": "Load",
+              "value": 615,
+              "unit": "kg",
+              "variation": 5
+            },
+            {
+              "label": "Humidity",
+              "value": 48,
+              "unit": "%",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "pallet",
+          "name": "Pallet Loading 01",
+          "model": "equipment/pallet",
+          "position": [6, 0, 0.15],
+          "metrics": [
+            {
+              "label": "Pallet weight",
+              "value": 284,
+              "unit": "kg",
+              "variation": 6
+            },
+            {
+              "label": "Dispatch queue",
+              "value": 3,
+              "unit": "pallets",
+              "variation": 0
+            },
+            {
+              "label": "Loading rate",
+              "value": 14,
+              "unit": "pallets/h",
+              "variation": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

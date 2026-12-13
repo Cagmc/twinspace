@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "model": "components/support",
+      "position": [-1.52, 0, -0.57],
+      "repeat": {
+        "grid": [2, 1, 2],
+        "step": [3.04, 0, 1.14]
+      }
+    },
+    {
+      "model": "components/conveyor",
+      "parameters": {
+        "length": 3.38
+      }
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [3.38, 0.88, 1.85],
+      "position": [0, 0.72, 0],
+      "radius": 0.1
+    },
+    {
+      "type": "box",
+      "material": "glass",
+      "size": [3.38, 0.56, 0.05],
+      "position": [0, 1.28, -0.91],
+      "repeat": {
+        "count": 2,
+        "step": [0, 0, 1.82]
+      }
+    },
+    {
+      "type": "flow",
+      "position": [0, 1.42, 0],
+      "length": 3.38,
+      "axis": "x",
+      "speed": 0.57,
+      "count": 115,
+      "width": 1.12,
+      "jitter": 0.018,
+      "radius": 0.065,
+      "colors": [
+        "#85cc28",
+        "#579f12",
+        "#a5df38"
+      ]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.045,
+      "height": 1.21,
+      "position": [-1.1154, 1.93, -0.88],
+      "repeat": {
+        "grid": [3, 1, 2],
+        "step": [1.1154, 0, 1.76]
+      }
+    },
+    {
+      "type": "box",
+      "material": "blue",
+      "size": [0.13, 0.13, 1.9],
+      "position": [-1.1154, 2.52, 0],
+      "radius": 0.05,
+      "repeat": {
+        "count": 3,
+        "step": [1.1154, 0, 0]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.062,
+      "height": 0.16,
+      "position": [-1.1154, 2.39, -0.62],
+      "repeat": {
+        "grid": [3, 1, 5],
+        "step": [1.1154, 0, 0.31]
+      }
+    },
+    {
+      "model": "components/display",
+      "position": [0, 0.8, 0.97]
+    },
+    {
+      "type": "group",
+      "children": [
+        {
+          "type": "box",
+          "material": "#30b8de",
+          "size": [3.32, 0.24, 1.71],
+          "position": [0, 1.26, 0],
+          "radius": 0.04
+        }
+      ],
+      "animations": [
+        {
+          "type": "oscillate",
+          "axis": "y",
+          "amplitude": 0.028,
+          "frequency": 0.79577472
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "children": [
+        {
+          "type": "cylinder",
+          "material": "#8be4ff",
+          "radius": 0.024,
+          "height": 0.13,
+          "position": [-1.1154, 1.53, -0.62],
+          "repeat": {
+            "grid": [1, 4, 5],
+            "step": [0, 0.2, 0.31]
+          }
+        }
+      ],
+      "animations": [
+        {
+          "type": "path",
+          "points": [
+            [0, 0.2, 0],
+            [0, 0, 0]
+          ],
+          "speed": 1.6
+        }
+      ],
+      "repeat": {
+        "count": 3,
+        "step": [1.1154, 0, 0]
+      }
+    }
+  ]
+}

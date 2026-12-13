@@ -1,0 +1,1023 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "const": 1
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/animation"
+      },
+      "minItems": 0
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/node"
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["version", "children"],
+  "additionalProperties": false,
+  "definitions": {
+    "token": {
+      "type": "object",
+      "properties": {
+        "param": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["param"],
+      "additionalProperties": false
+    },
+    "scalar": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "#/definitions/token"
+        }
+      ]
+    },
+    "positive": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "$ref": "#/definitions/token"
+        }
+      ]
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/scalar"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "material": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        {
+          "enum": [
+            "steel",
+            "white",
+            "dark",
+            "orange",
+            "yellow",
+            "blue",
+            "black",
+            "glass",
+            "concrete",
+            "green",
+            "heat"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "metalness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "emissive": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "emissiveIntensity": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["color"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "repeat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "positions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/vector"
+              },
+              "minItems": 1
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["positions"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "step": {
+              "$ref": "#/definitions/vector"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["count"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["count", "radius"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "grid": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "step": {
+              "$ref": "#/definitions/vector"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["grid", "step"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "animation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "rotate"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            },
+            "axis": {
+              "enum": ["x", "y", "z"]
+            },
+            "degreesPerSecond": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["type", "axis", "degreesPerSecond"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "move"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            },
+            "axis": {
+              "enum": ["x", "y", "z"]
+            },
+            "speed": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["type", "axis", "speed"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "oscillate"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            },
+            "axis": {
+              "enum": ["x", "y", "z"]
+            },
+            "amplitude": {
+              "$ref": "#/definitions/scalar"
+            },
+            "frequency": {
+              "$ref": "#/definitions/positive"
+            }
+          },
+          "required": ["type", "axis", "amplitude", "frequency"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "path"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/vector"
+              },
+              "minItems": 2
+            },
+            "speed": {
+              "$ref": "#/definitions/positive"
+            },
+            "taper": {
+              "$ref": "#/definitions/positive"
+            },
+            "axis": {
+              "enum": ["x", "y", "z"]
+            }
+          },
+          "required": ["type", "points", "speed"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "keyframes"
+            },
+            "phase": {
+              "$ref": "#/definitions/scalar"
+            },
+            "property": {
+              "enum": [
+                "visible",
+                "roughness",
+                "opacity",
+                "metalness",
+                "emissiveIntensity",
+                "position.x",
+                "position.y",
+                "position.z",
+                "rotation.x",
+                "rotation.y",
+                "rotation.z",
+                "scale.x",
+                "scale.y",
+                "scale.z"
+              ]
+            },
+            "loop": {
+              "type": "boolean"
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": [
+                  {
+                    "$ref": "#/definitions/scalar"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/scalar"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          },
+          "required": ["type", "property", "frames"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "model": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$"
+            },
+            "parameters": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/scalar"
+              }
+            }
+          },
+          "required": ["model"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "group"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/node"
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["type", "children"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "box"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/positive"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "size"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "cylinder"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "height": {
+              "$ref": "#/definitions/positive"
+            },
+            "top": {
+              "$ref": "#/definitions/scalar"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "radius", "height"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "cone"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "height": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "radius", "height"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "sphere"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "radius"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "icosahedron"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "radius"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "torus"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "tube": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "radius", "tube"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "plane"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/positive"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "size"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "extrude"
+            },
+            "profile": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/scalar"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3
+            },
+            "depth": {
+              "$ref": "#/definitions/positive"
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "profile", "depth"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "mesh"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/vector"
+              },
+              "minItems": 3
+            },
+            "indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3
+            },
+            "material": {
+              "$ref": "#/definitions/material"
+            }
+          },
+          "required": ["type", "vertices", "indices"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "light"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "intensity": {
+              "$ref": "#/definitions/scalar"
+            },
+            "distance": {
+              "$ref": "#/definitions/scalar"
+            }
+          },
+          "required": ["type", "color", "intensity", "distance"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "flow"
+            },
+            "axis": {
+              "enum": ["x", "z"]
+            },
+            "length": {
+              "$ref": "#/definitions/positive"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "speed": {
+              "$ref": "#/definitions/scalar"
+            },
+            "width": {
+              "$ref": "#/definitions/scalar"
+            },
+            "jitter": {
+              "$ref": "#/definitions/scalar"
+            },
+            "radius": {
+              "$ref": "#/definitions/positive"
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "type",
+            "axis",
+            "length",
+            "count",
+            "speed",
+            "width",
+            "jitter",
+            "radius",
+            "colors"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/definitions/vector"
+            },
+            "rotation": {
+              "$ref": "#/definitions/vector"
+            },
+            "scale": {
+              "$ref": "#/definitions/vector"
+            },
+            "castShadow": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "$ref": "#/definitions/repeat"
+            },
+            "animations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/animation"
+              },
+              "minItems": 0
+            },
+            "type": {
+              "const": "particles"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "size": {
+              "$ref": "#/definitions/positive"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "rise": {
+              "$ref": "#/definitions/scalar"
+            },
+            "speed": {
+              "$ref": "#/definitions/scalar"
+            },
+            "spread": {
+              "$ref": "#/definitions/vector"
+            },
+            "drift": {
+              "$ref": "#/definitions/vector"
+            }
+          },
+          "required": [
+            "type",
+            "count",
+            "size",
+            "opacity",
+            "color",
+            "rise",
+            "speed",
+            "spread",
+            "drift"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

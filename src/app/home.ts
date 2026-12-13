@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from './icon';
-import { stations } from './vegetable-data';
-import { ids } from './data';
+import { catalog } from './catalog.generated';
 @Component({
   imports: [RouterLink, Icon],
   styleUrl: './home.scss',
@@ -16,13 +15,13 @@ import { ids } from './data';
       <h1>Digital twins</h1>
       <p>Choose a facility to explore in 3D.</p>
       <section>
-        @for (card of cards; track card.path) {
-          <a [routerLink]="card.path">
+        @for (card of cards; track card.id) {
+          <a [routerLink]="['/', card.id]">
             <div class="preview">
               <img [src]="card.image" [alt]="card.title" />
             </div>
             <article>
-              <small [class.vegetables]="card.icon === 'leaf'"
+              <small [class.green]="card.icon === 'leaf'"
                 ><ui-icon [name]="card.icon" />{{ card.category }}</small
               >
               <h2>{{ card.title }}</h2>
@@ -32,7 +31,7 @@ import { ids } from './data';
                 {{ card.floors === 1 ? 'floor' : 'floors' }} <i></i><ui-icon name="machine" />{{
                   card.count
                 }}
-                machines
+                {{ card.count === 1 ? 'machine' : 'machines' }}
               </div>
               <span>Explore in 3D <ui-icon name="arrow" /></span></article
           ></a>
@@ -54,28 +53,5 @@ import { ids } from './data';
     </dialog>`,
 })
 export class Home {
-  cards = [
-    {
-      path: '/bakery',
-      icon: 'wheat' as const,
-      image: 'bakery.png',
-      title: 'Bakery Digital Twin',
-      category: 'Food production',
-      count: ids.length,
-      floors: 2,
-      description:
-        'Follow the production line from dough mixing and baking to cooling, packaging and storage.',
-    },
-    {
-      path: '/vegetables',
-      icon: 'leaf' as const,
-      image: 'vegetables.png',
-      title: 'Frozen Vegetables Digital Twin',
-      category: 'Food production',
-      count: Object.keys(stations).length,
-      floors: 1,
-      description:
-        'Trace green peas through washing, blanching and cooling to individual quick freezing, packing and cold storage.',
-    },
-  ];
+  cards = catalog;
 }

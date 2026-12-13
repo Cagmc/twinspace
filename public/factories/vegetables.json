@@ -1,0 +1,308 @@
+{
+  "$schema": "../schemas/factory.json",
+  "version": 1,
+  "id": "vegetables",
+  "title": "Frozen Vegetables Digital Twin",
+  "category": "Food production",
+  "icon": "leaf",
+  "description": "Trace green peas through washing, blanching and cooling to individual quick freezing, packing and cold storage.",
+  "preview": "previews/vegetables.png",
+  "camera": {
+    "target": [0, 1.55, 0],
+    "direction": [0.34, 0.9, 1],
+    "distance": 33,
+    "width": 38
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "elevation": 0,
+      "objects": [
+        {
+          "model": "buildings/processing-hall"
+        }
+      ],
+      "machines": [
+        {
+          "id": "hopper",
+          "name": "Receiving Hopper 01",
+          "model": "equipment/hopper",
+          "position": [-6.65, 0, -2.62],
+          "metrics": [
+            {
+              "label": "Fill level",
+              "value": 74,
+              "unit": "%",
+              "variation": 3
+            },
+            {
+              "label": "Feed rate",
+              "value": 2580,
+              "unit": "kg/h",
+              "variation": 20
+            },
+            {
+              "label": "Product temperature",
+              "value": 9,
+              "unit": "°C",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "sorter",
+          "name": "Optical Sorter 01",
+          "model": "equipment/sorter",
+          "position": [-3.98, 0, -2.62],
+          "metrics": [
+            {
+              "label": "Throughput",
+              "value": 2580,
+              "unit": "kg/h",
+              "variation": 20
+            },
+            {
+              "label": "Rejection rate",
+              "value": 3.1,
+              "unit": "%",
+              "variation": 0.2
+            },
+            {
+              "label": "Belt speed",
+              "value": 8,
+              "unit": "m/min",
+              "variation": 0.2
+            }
+          ]
+        },
+        {
+          "id": "washer",
+          "name": "Vegetable Washer 01",
+          "model": "equipment/washer",
+          "position": [-0.97, 0, -2.62],
+          "metrics": [
+            {
+              "label": "Water flow",
+              "value": 180,
+              "unit": "L/min",
+              "variation": 4
+            },
+            {
+              "label": "Water temperature",
+              "value": 12,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Spray pressure",
+              "value": 2.4,
+              "unit": "bar",
+              "variation": 0.1
+            }
+          ]
+        },
+        {
+          "id": "blancher",
+          "name": "Blanching Tunnel 01",
+          "model": "equipment/blancher",
+          "position": [2.32, 0, -2.62],
+          "metrics": [
+            {
+              "label": "Water temperature",
+              "value": 95,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Residence time",
+              "value": 90,
+              "unit": "s",
+              "variation": 2
+            },
+            {
+              "label": "Throughput",
+              "value": 2500,
+              "unit": "kg/h",
+              "variation": 18
+            }
+          ]
+        },
+        {
+          "id": "cooler",
+          "name": "Water Cooler 01",
+          "model": "equipment/cooler",
+          "position": [5.65, 0, -2.62],
+          "metrics": [
+            {
+              "label": "Water flow",
+              "value": 230,
+              "unit": "L/min",
+              "variation": 6
+            },
+            {
+              "label": "Water temperature",
+              "value": 5,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Product exit temperature",
+              "value": 12,
+              "unit": "°C",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "drain",
+          "name": "Dewatering Conveyor 01",
+          "model": "equipment/drain",
+          "position": [6.65, 0, 0],
+          "metrics": [
+            {
+              "label": "Vibration frequency",
+              "value": 24,
+              "unit": "Hz",
+              "variation": 1
+            },
+            {
+              "label": "Motor current",
+              "value": 4.2,
+              "unit": "A",
+              "variation": 0.2
+            },
+            {
+              "label": "Throughput",
+              "value": 2500,
+              "unit": "kg/h",
+              "variation": 18
+            }
+          ]
+        },
+        {
+          "id": "iqf",
+          "name": "IQF Freezer 01",
+          "model": "equipment/iqf",
+          "position": [4.39, 0, 2.62],
+          "metrics": [
+            {
+              "label": "Air temperature",
+              "value": -35,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Product exit temperature",
+              "value": -19,
+              "unit": "°C",
+              "variation": 0.5
+            },
+            {
+              "label": "Throughput",
+              "value": 2500,
+              "unit": "kg/h",
+              "variation": 18
+            },
+            {
+              "label": "Belt speed",
+              "value": 3.2,
+              "unit": "m/min",
+              "variation": 0.1
+            },
+            {
+              "label": "Power consumption",
+              "value": 185,
+              "unit": "kW",
+              "variation": 4
+            },
+            {
+              "label": "Utilization",
+              "value": 92,
+              "unit": "%",
+              "variation": 2
+            }
+          ]
+        },
+        {
+          "id": "weigher",
+          "name": "Multihead Weigher 01",
+          "model": "equipment/weigher",
+          "position": [0.89, 0, 2.62],
+          "metrics": [
+            {
+              "label": "Target weight",
+              "value": 500,
+              "unit": "g",
+              "variation": 0
+            },
+            {
+              "label": "Measured weight",
+              "value": 502,
+              "unit": "g",
+              "variation": 2
+            },
+            {
+              "label": "Weighing rate",
+              "value": 83,
+              "unit": "bags/min",
+              "variation": 1
+            }
+          ]
+        },
+        {
+          "id": "bagger",
+          "name": "Packaging Machine 01",
+          "model": "equipment/bagger",
+          "position": [-2.7, 0, 2.62],
+          "metrics": [
+            {
+              "label": "Output",
+              "value": 83,
+              "unit": "bags/min",
+              "variation": 1
+            },
+            {
+              "label": "Film remaining",
+              "value": 62,
+              "unit": "%",
+              "variation": 1
+            },
+            {
+              "label": "Seal temperature",
+              "value": 158,
+              "unit": "°C",
+              "variation": 2
+            }
+          ]
+        },
+        {
+          "id": "cold",
+          "name": "Frozen Storage 01",
+          "model": "equipment/cold",
+          "position": [-6.58, 0, 2.62],
+          "metrics": [
+            {
+              "label": "Room temperature",
+              "value": -21,
+              "unit": "°C",
+              "variation": 1
+            },
+            {
+              "label": "Target temperature",
+              "value": -21,
+              "unit": "°C",
+              "variation": 0
+            },
+            {
+              "label": "Capacity used",
+              "value": 67,
+              "unit": "%",
+              "variation": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

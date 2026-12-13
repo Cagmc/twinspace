@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [2, 0.28, 2],
+      "position": [0, 0.18, 0],
+      "radius": 0.1
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [1.52, 2.6, 0.8],
+      "position": [0, 1.45, -0.58],
+      "radius": 0.14
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.69,
+      "height": 1.26,
+      "top": 0.98,
+      "position": [0, 0.91, 0.29]
+    },
+    {
+      "type": "cylinder",
+      "material": "white",
+      "radius": 1,
+      "height": 0.08,
+      "position": [0, 1.55, 0.29]
+    },
+    {
+      "type": "cylinder",
+      "material": "black",
+      "radius": 0.93,
+      "height": 0.025,
+      "position": [0, 1.6, 0.29]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.13,
+      "height": 0.94,
+      "position": [0, 2, 0.25]
+    },
+    {
+      "type": "box",
+      "material": "orange",
+      "size": [1.58, 0.65, 2],
+      "position": [0, 2.66, 0],
+      "radius": 0.19
+    },
+    {
+      "model": "components/control-panel",
+      "position": [0.36, 2.66, 1]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.022,
+      "height": 0.5,
+      "position": [0, 1.83, 0.29],
+      "repeat": {
+        "count": 24,
+        "radius": 0.94
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.97,
+      "height": 0.05,
+      "position": [0, 2.09, 0.29]
+    },
+    {
+      "model": "components/stack-light",
+      "position": [-0.52, 2.97, -0.45]
+    }
+  ]
+}

@@ -35,6 +35,8 @@ header {
   gap: 8px;
 }
 nav {
+  max-width: calc(50% - 22px);
+  overflow-x: auto;
   right: 22px;
   top: 22px;
 }
@@ -56,6 +58,7 @@ a:hover {
   background: #eee;
 }
 nav button {
+  flex-shrink: 0;
   font: 600 14px Arial;
   padding: 0 15px;
 }
@@ -122,6 +125,7 @@ p {
     right: auto;
   }
   nav {
+    max-width: calc(100% - 24px);
     top: 72px;
   }
   nav button {

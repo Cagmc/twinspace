@@ -7,27 +7,29 @@ import {
   afterNextRender,
   DestroyRef,
   inject,
+  input,
 } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Icon } from './icon';
 import { Facility, View, readings } from './facility';
 import { createViewer } from './viewer';
 @Component({
+  selector: 'factory-twin',
   imports: [RouterLink, Icon],
   templateUrl: './twin.html',
   styleUrl: './twin.scss',
   host: { '(window:keydown.escape)': 'viewer?.choose(null)' },
 })
 export class Twin {
-  facility: Facility = inject(ActivatedRoute).snapshot.data['facility'];
+  facility = input.required<Facility>();
   canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   viewer?: ReturnType<typeof createViewer>;
-  floors = this.facility.floors;
   floor = signal<View>('All floors');
   error = signal(false);
   id = signal<string | null>(null);
   tick = signal(0);
-  machine = computed(() => (this.id() ? this.facility.machines[this.id()!] : null));
+  machine = computed(() => (this.id() ? this.facility().machines.get(this.id()!) : null));
   metrics = computed(() => {
     this.tick();
     return this.machine() ? readings(this.machine()!) : [];
@@ -36,7 +38,7 @@ export class Twin {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       try {
-        this.viewer = createViewer(this.canvas().nativeElement, this.facility, (id) =>
+        this.viewer = createViewer(this.canvas().nativeElement, this.facility(), (id) =>
           this.id.set(id),
         );
       } catch (e) {
@@ -51,4 +53,26 @@ export class Twin {
       });
     });
   }
+}
+
+// A parameter change reuses the route. Recreate the canvas and its resources
+// whenever the resolver supplies a different scene.
+@Component({
+  imports: [Twin, AsyncPipe, RouterLink],
+  template: ` @if (data | async; as route) {
+    @if (route['facility']) {
+      @for (facility of [route['facility']]; track facility) {
+        <factory-twin [facility]="facility" />
+      }
+    } @else {
+      <main role="alert">
+        Unable to load this factory or one of its models.
+        <a routerLink="/">Back to digital twins</a>
+      </main>
+    }
+  }`,
+  styles: 'main { padding: 3rem; text-align:center }',
+})
+export class FactoryPage {
+  data = inject(ActivatedRoute).data;
 }

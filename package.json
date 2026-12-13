@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "vitest run scripts && ng test",
+    "prestart": "node scripts/catalog.mjs",
+    "prebuild": "node scripts/catalog.mjs",
+    "prewatch": "node scripts/catalog.mjs",
+    "pretest": "node scripts/catalog.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.2",
@@ -25,9 +29,11 @@
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "22.3.3",
     "@types/three": "^0.180.0",
+    "ajv": "8.20.0",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "type": "module"
 }

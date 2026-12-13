@@ -1,8 +1,9 @@
-<canvas #canvas [attr.aria-label]="facility.title"></canvas>
+<canvas #canvas [attr.aria-label]="facility().title"></canvas>
 <header>
   <a routerLink="/" aria-label="Back to digital twins"><ui-icon name="back" /></a
-  >{{ facility.title }}
+  >{{ facility().title }}
 </header>
+@let floors = facility().floors;
 @if (floors.length > 1) {
   <nav>
     @for (f of floors; track f) {

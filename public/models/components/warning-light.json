@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "parameters": {
+    "delay": 0
+  },
+  "children": [
+    {
+      "type": "cylinder",
+      "material": "black",
+      "radius": 0.046,
+      "height": 0.4,
+      "position": [0, 0.2, 0]
+    },
+    {
+      "type": "cylinder",
+      "material": "orange",
+      "radius": 0.084,
+      "height": 0.13,
+      "position": [0, 0.4, 0]
+    },
+    {
+      "type": "cylinder",
+      "material": "green",
+      "radius": 0.086,
+      "height": 0.16,
+      "position": [0, 0.55, 0],
+      "animations": [
+        {
+          "type": "keyframes",
+          "property": "visible",
+          "phase": {
+            "param": "delay"
+          },
+          "frames": [
+            [
+              0,
+              false
+            ],
+            [
+              0.2,
+              true
+            ],
+            [
+              3,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

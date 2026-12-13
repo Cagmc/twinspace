@@ -1,0 +1,39 @@
+{
+  "$schema": "../schemas/factory.json",
+  "version": 1,
+  "id": "demo",
+  "title": "Motor workshop",
+  "category": "Assembly",
+  "description": "Inspect two rotating motors with independent telemetry.",
+  "camera": {
+    "target": [0, 0.8, 0],
+    "direction": [0.4, 0.7, 1],
+    "distance": 8,
+    "width": 10
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Workshop",
+      "elevation": 0,
+      "objects": [],
+      "machines": [
+        {
+          "id": "motor-a",
+          "name": "Motor A",
+          "model": "motor",
+          "position": [-1.4, 0, 0],
+          "metrics": [{ "label": "Speed", "value": 15, "unit": "rpm", "variation": 0 }]
+        },
+        {
+          "id": "motor-b",
+          "name": "Motor B",
+          "model": "motor",
+          "position": [1.4, 0, 0],
+          "parameters": { "radius": 0.85, "speed": 180 },
+          "metrics": [{ "label": "Speed", "value": 30, "unit": "rpm", "variation": 0 }]
+        }
+      ]
+    }
+  ]
+}

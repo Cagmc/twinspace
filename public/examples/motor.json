@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/model.json",
+  "version": 1,
+  "parameters": { "radius": 0.65, "speed": 90 },
+  "children": [
+    {
+      "type": "cylinder",
+      "radius": { "param": "radius" },
+      "height": 1.5,
+      "material": "steel",
+      "position": [0, 0.75, 0]
+    },
+    {
+      "type": "group",
+      "position": [0, 1.6, 0],
+      "children": [
+        { "type": "box", "size": [1.8, 0.2, 0.25], "radius": 0.04, "material": "orange" },
+        { "type": "sphere", "radius": 0.2, "material": "blue" }
+      ],
+      "animations": [
+        { "type": "rotate", "axis": "y", "degreesPerSecond": { "param": "speed" } }
+      ]
+    }
+  ]
+}

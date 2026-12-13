@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "model": "components/support",
+      "position": [-1.43, 0, -0.57],
+      "repeat": {
+        "grid": [2, 1, 2],
+        "step": [2.86, 0, 1.14]
+      }
+    },
+    {
+      "model": "components/conveyor",
+      "parameters": {
+        "length": 3.2
+      }
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [3.04, 2.3, 1.95],
+      "position": [0, 1.51, 0],
+      "radius": 0.19
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.79, 0.69, 0.08],
+      "position": [-0.91, 1.61, 0.98],
+      "radius": 0.08,
+      "repeat": {
+        "count": 3,
+        "step": [0.91, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "#7dacae",
+      "size": [0.65, 0.53, 0.06],
+      "position": [-0.91, 1.61, 1.03],
+      "radius": 0.05,
+      "repeat": {
+        "count": 3,
+        "step": [0.91, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "orange",
+      "size": [2.95, 0.16, 0.06],
+      "position": [0, 2.24, 1]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.23,
+      "height": 0.76,
+      "position": [0, 2.99, 0]
+    },
+    {
+      "type": "cylinder",
+      "material": "dark",
+      "radius": 0.26,
+      "height": 0.08,
+      "position": [0, 3.38, 0]
+    },
+    {
+      "type": "particles",
+      "position": [0, 3.41, 0],
+      "count": 38,
+      "size": 1.75,
+      "opacity": 0.38,
+      "color": "#ffffff",
+      "rise": 1.5,
+      "speed": 0.53,
+      "spread": [0.21, 0, 0.42],
+      "drift": [0.42, 0, 0]
+    },
+    {
+      "model": "components/display",
+      "position": [-1, 0.8, 1]
+    },
+    {
+      "model": "components/warning-light",
+      "position": [1.17, 2.65, 0.61],
+      "parameters": {
+        "delay": 12.32
+      }
+    }
+  ]
+}

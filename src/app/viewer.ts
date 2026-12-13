@@ -3,6 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Facility, View } from './facility';
 
+export function showFloor(levels: T.Group[], floors: View[], view: View) {
+  levels.forEach((level, i) => (level.visible = view === 'All floors' || floors[i + 1] === view));
+}
 export function createViewer(
   canvas: HTMLCanvasElement,
   facility: Facility,
@@ -77,15 +80,16 @@ export function createViewer(
     view = next;
     hover = null;
     choose(null);
-    levels.forEach(
-      (level, i) => (level.visible = view === 'All floors' || facility.floors[i + 1] === view),
-    );
-    base.position.y = levels.find((level) => level.visible)!.position.y - 0.45;
+    showFloor(levels, facility.floors, view);
+    base.position.y =
+      Math.min(...levels.filter((level) => level.visible).map((level) => level.position.y)) - 0.45;
     renderer.shadowMap.needsUpdate = true;
     const pose = facility.camera(view);
     controls.target.fromArray(pose.target);
     const distance = Math.max(pose.distance, pose.width / camera.aspect);
     controls.maxDistance = Math.max(100, distance * 1.6);
+    camera.far = Math.max(180, controls.maxDistance * 2);
+    camera.updateProjectionMatrix();
     camera.position.fromArray(pose.direction).setLength(distance).add(controls.target);
     controls.update();
   }
@@ -153,11 +157,20 @@ export function createViewer(
     },
     opts,
   );
-  let last = -100;
+  let last = -100,
+    startTime: number | undefined;
   renderer.setAnimationLoop((time) => {
     if (time - last < 32) return;
     last = time;
-    animate(time);
+    startTime ??= time;
+    animate(time - startTime);
+    for (const [source, highlight] of highlights) {
+      if (source instanceof T.MeshStandardMaterial) {
+        highlight.opacity = source.opacity;
+        highlight.roughness = source.roughness;
+        highlight.metalness = source.metalness;
+      }
+    }
     renderer.render(scene, camera);
   });
   return {
@@ -172,13 +185,15 @@ export function createViewer(
       events.abort();
       observer.disconnect();
       controls.dispose();
+      selected = hover = null;
+      paint();
       scene.traverse((o) => {
         if (o instanceof T.InstancedMesh) o.dispose();
         if (o instanceof T.Points && o.material instanceof T.PointsMaterial)
           o.material.map?.dispose();
         if (o instanceof T.Mesh || o instanceof T.Points) {
           o.geometry.dispose();
-          o.material.dispose();
+          if (!materials.has(o.material)) o.material.dispose();
         }
       });
       materials.forEach((m) => {
@@ -189,6 +204,7 @@ export function createViewer(
       sun.shadow.dispose();
       env.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

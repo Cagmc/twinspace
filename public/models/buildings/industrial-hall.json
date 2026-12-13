@@ -1,0 +1,298 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "children": [
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [16, 0.24, 10],
+      "position": [0, -0.32, 0],
+      "radius": 0.06
+    },
+    {
+      "type": "box",
+      "material": "concrete",
+      "size": [16, 0.26, 10],
+      "position": [0, -0.12, 0],
+      "radius": 0.04
+    },
+    {
+      "type": "box",
+      "material": "#888d89",
+      "size": [0.018, 0.005, 10],
+      "position": [-6, 0.012, 0],
+      "repeat": {
+        "count": 7,
+        "step": [2, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "#888d89",
+      "size": [16, 0.005, 0.018],
+      "position": [0, 0.012, -3],
+      "repeat": {
+        "count": 4,
+        "step": [0, 0, 2]
+      }
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [16, 3.88, 0.18],
+      "position": [0, 1.94, -4.95]
+    },
+    {
+      "type": "box",
+      "material": "blue",
+      "size": [16, 0.9, 0.09],
+      "position": [0, 0.46, -4.82]
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.024, 2.94, 0.04],
+      "position": [-8, 2.4, -4.85],
+      "repeat": {
+        "count": 39,
+        "step": [0.42, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.22, 4.12, 0.24],
+      "position": [-8, 2.04, -4.7],
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [7, 0, 0],
+          [11.5, 0, 0],
+          [15.88, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [0.37, 0.21, 0.38],
+      "position": [-8, 4, -4.68],
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [7, 0, 0],
+          [11.5, 0, 0],
+          [15.88, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [2.57, 1.67, 0.1],
+      "position": [-6.5, 2.56, -4.8],
+      "repeat": {
+        "count": 5,
+        "step": [2.85, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "#9fcddd",
+      "size": [0.76, 1.52, 0.04],
+      "position": [-7.32, 2.56, -4.73],
+      "repeat": {
+        "positions": [
+          [0, 0, 0],
+          [0.82, 0, 0],
+          [1.64, 0, 0],
+          [2.85, 0, 0],
+          [3.67, 0, 0],
+          [4.49, 0, 0],
+          [5.7, 0, 0],
+          [6.52, 0, 0],
+          [7.34, 0, 0],
+          [8.55, 0, 0],
+          [9.37, 0, 0],
+          [10.19, 0, 0],
+          [11.4, 0, 0],
+          [12.22, 0, 0],
+          [13.04, 0, 0]
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "orange",
+      "radius": 0.072,
+      "height": 16,
+      "position": [0, 3.55, -4.41],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.072,
+      "height": 16,
+      "position": [0, 3.74, -4.41],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "blue",
+      "radius": 0.072,
+      "height": 16,
+      "position": [0, 3.93, -4.41],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.27,
+      "height": 16,
+      "position": [0, 3.85, -3.78],
+      "rotation": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "material": "dark",
+      "radius": 0.28,
+      "height": 0.05,
+      "position": [-7.55, 3.85, -3.78],
+      "rotation": [0, 0, 90],
+      "repeat": {
+        "count": 12,
+        "step": [1.3, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [0.25, 4.16, 0.24],
+      "position": [-6.19, 2.08, 1.25],
+      "repeat": {
+        "count": 2,
+        "step": [14.03, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "yellow",
+      "size": [0.29, 0.98, 0.28],
+      "position": [-6.19, 0.49, 1.25],
+      "repeat": {
+        "count": 2,
+        "step": [14.03, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "black",
+      "size": [0.3, 0.11, 0.29],
+      "position": [-6.19, 0.22, 1.25],
+      "repeat": {
+        "grid": [2, 3, 1],
+        "step": [14.03, 0.27, 0]
+      }
+    },
+    {
+      "model": "buildings/staircase",
+      "position": [0, 0, 0]
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [1.65, 0.3, 1.85],
+      "position": [-7.15, 4.45, -3.58]
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [1, 2.5, 1],
+      "position": [-4.94, 1.26, -3.45],
+      "repeat": {
+        "count": 4,
+        "step": [1.03, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "black",
+      "size": [0.06, 0.4, 0.06],
+      "position": [-4.65, 1.45, -2.93],
+      "repeat": {
+        "count": 4,
+        "step": [1.03, 0, 0]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "steel",
+      "radius": 0.57,
+      "height": 2.97,
+      "position": [4.35, 1.61, -2.75],
+      "repeat": {
+        "count": 3,
+        "step": [1.24, 0, 0]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "orange",
+      "radius": 0.58,
+      "height": 0.21,
+      "position": [4.35, 2.46, -2.75],
+      "repeat": {
+        "count": 3,
+        "step": [1.24, 0, 0]
+      }
+    },
+    {
+      "type": "cylinder",
+      "material": "dark",
+      "radius": 0.14,
+      "height": 0.34,
+      "position": [4.35, 3.24, -2.75],
+      "repeat": {
+        "count": 3,
+        "step": [1.24, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "material": "yellow",
+      "size": [13.55, 0.012, 0.08],
+      "position": [0.76, 0.024, 3.96],
+      "repeat": {
+        "count": 2,
+        "step": [0, 0, 0.76]
+      }
+    },
+    {
+      "type": "box",
+      "material": "white",
+      "size": [0.32, 0.01, 0.055],
+      "position": [-5.85, 0.023, 4.34],
+      "repeat": {
+        "count": 23,
+        "step": [0.6, 0, 0]
+      }
+    },
+    {
+      "type": "box",
+      "size": [0.07, 0.07, 7.74],
+      "position": [-7.87, 2.93, 0.69],
+      "rotation": [36.09634109, 0, 0],
+      "material": {
+        "color": "#ffb400",
+        "roughness": 1,
+        "metalness": 0
+      },
+      "castShadow": false,
+      "repeat": {
+        "count": 2,
+        "step": [0, 0.5, 0]
+      }
+    }
+  ]
+}

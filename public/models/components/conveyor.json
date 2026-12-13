@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/model.json",
+  "version": 1,
+  "parameters": {
+    "length": 3
+  },
+  "children": [
+    {
+      "type": "box",
+      "material": "dark",
+      "size": [
+        {
+          "param": "length"
+        },
+        0.26,
+        1.46
+      ],
+      "position": [0, 0.89, 0],
+      "radius": 0.065
+    },
+    {
+      "type": "box",
+      "material": "#218257",
+      "size": [
+        {
+          "param": "length"
+        },
+        0.09,
+        1.46
+      ],
+      "position": [0, 1.055, 0],
+      "radius": 0.04
+    },
+    {
+      "type": "box",
+      "material": "steel",
+      "size": [
+        {
+          "param": "length"
+        },
+        0.24,
+        0.07
+      ],
+      "position": [0, 1.07, -0.7],
+      "repeat": {
+        "count": 2,
+        "step": [0, 0, 1.4]
+      }
+    }
+  ]
+}
